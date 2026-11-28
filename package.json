@@ -1,1 +1,13 @@
-
+{
+  "name": "steel-front-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STEEL FRONT multiplayer game server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
