@@ -202,8 +202,21 @@ function makeTank(isPlayer=false){
  let t34=hullPack('t34');wedge(t34,'T34Hull',[[-2.15,.28],[-1.82,.7],[1.55,1.05],[2.02,.58],[2.08,.28]],2.42,paint);let t34Nose=detailBox(t34,0,1.03,1.62,2.25,.42,.85,paint,-.42);detailBox(t34,0,1.02,-1.45,2.2,.36,.78,paint);for(let side of [-1,1]){detailBox(t34,side*1.26,.9,.15,.25,.42,2.8,paint,0,side*.08);detailBox(t34,side*1.24,1.16,.85,.28,.32,.72,metal,-.42,side*.1)}
  // Tiger I: broad flat-sided hull, heavy box armor and separate fender strips.
  let tiger=hullPack('heavy');detailBox(tiger,0,.82,0,2.78,.72,4.12,paint);detailBox(tiger,0,1.15,1.52,2.7,.4,.82,paint);detailBox(tiger,0,1.12,-1.52,2.72,.34,.72,paint);for(let side of [-1,1]){detailBox(tiger,side*1.4,.95,0,.22,.6,3.75,paint);for(let j=0;j<4;j++)detailBox(tiger,side*1.42,1.22,-1.2+j*.72,.2,.08,.52,metal)}
- // Sherman: cast rounded shoulders approximated by bevelled multi-section hull, sloped front and rear deck.
- let sh=hullPack('sherman');wedge(sh,'ShermanHull',[[-2.1,.28],[-1.85,.72],[-1.15,1.08],[1.45,1.08],[2.02,.62],[2.08,.28]],2.45,paint);detailBox(sh,0,1.08,1.45,2.38,.34,.72,paint,-.3);detailBox(sh,0,1.05,-1.48,2.35,.32,.7,paint);for(let side of [-1,1]){detailBox(sh,side*1.24,.86,.05,.22,.48,3.35,paint);detailBox(sh,side*1.27,1.12,1.12,.25,.24,.65,metal,-.25)}
+ // DEV SHERMAN: improved M4 hull
+let sh=hullPack('sherman');
+wedge(sh,'ShermanHull',[
+ [-2.15,.25],[-2.05,.65],[-1.55,1.12],
+ [-.95,1.28],[1.35,1.28],[1.95,.85],
+ [2.12,.45],[2.12,.25]
+],2.55,paint);
+
+detailBox(sh,0,1.22,1.45,2.4,.28,.7,paint,-.22);
+detailBox(sh,0,1.12,-1.48,2.35,.32,.72,paint);
+
+for(let side of [-1,1]){
+ detailBox(sh,side*1.28,.86,.05,.25,.52,3.4,paint);
+ detailBox(sh,side*1.31,1.12,1.12,.28,.24,.65,metal,-.25);
+           }
  // T-90: low profile, pronounced glacis slope and layered ERA blocks on side and turret.
  let t90=hullPack('modern');wedge(t90,'T90Hull',[[-2.12,.28],[-1.82,.68],[-1.28,1.18],[1.4,1.02],[2.02,.56],[2.08,.28]],2.5,paint);detailBox(t90,0,1.2,1.62,2.25,.44,.82,paint,-.48);detailBox(t90,0,1.08,-1.52,2.3,.34,.75,paint);for(let side of [-1,1]){let skirt=detailBox(t90,side*1.42,.78,.08,.32,.72,3.45,paint,0,side*.06);for(let n=0;n<6;n++){let era=detailBox(t90,side*1.55,1.12,.82-n*.48,.32,.32,.38,metal,0,side*.18);era.rotation.x=-.12}for(let n=0;n<3;n++)detailBox(t90,side*1.48,1.1,-1.2+n*.42,.26,.28,.32,dark)}
  // Abrams: long angular hull, large cheek armor, layered skirts and rear engine deck.
@@ -218,7 +231,19 @@ function makeTank(isPlayer=false){
  let lightTur=turretPack('light');let lightBody=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),paint);lightBody.scale.set(.78,.56,.82);lightBody.position.set(0,.42,-.08);lightTur.add(lightBody);detailBox(lightTur,0,.58,-.3,.52,.18,.5,metal);
  let t34Tur=turretPack('t34');wedge(t34Tur,'T34Turret',[[-.88,.18],[-.7,.58],[-.42,.78],[.52,.72],[.82,.35],[.78,.18]],1.72,paint);let t34Mant=cylinder(t34Tur,0,.42,1.02,.42,.52,metal,16,'z');
  let tigerTur=turretPack('heavy');detailBox(tigerTur,0,.4,-.08,1.92,.76,1.72,paint);detailBox(tigerTur,0,.48,.78,1.58,.58,.48,paint);detailBox(tigerTur,0,.44,1.05,1.22,.44,.28,metal);for(let side of [-1,1])detailBox(tigerTur,side*.85,.35,.42,.3,.56,.55,paint,-.08,side*.12);
- let shTur=turretPack('sherman');let cast=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),paint);cast.scale.set(.92,.62,.86);cast.position.set(0,.42,-.05);shTur.add(cast);detailBox(shTur,0,.48,.76,1.45,.48,.42,paint,-.15);cylinder(shTur,0,.43,1.05,.38,.4,metal,16,'z');
+// DEV SHERMAN: improved turret
+let shTur=turretPack('sherman');
+
+let cast=new THREE.Mesh(
+ new THREE.SphereGeometry(1,20,14),
+ paint
+);
+cast.scale.set(1.02,.68,.92);
+cast.position.set(0,.43,-.05);
+shTur.add(cast);
+
+detailBox(shTur,0,.48,.76,1.5,.48,.48,paint,-.15);
+cylinder(shTur,0,.43,1.05,.4,.42,metal,16,'z');
  let t90Tur=turretPack('modern');wedge(t90Tur,'T90Turret',[[-1.02,.12],[-.9,.48],[-.42,.76],[.5,.7],[.98,.42],[.86,.12]],2.0,paint);detailBox(t90Tur,0,.6,-.38,1.22,.26,.68,paint);for(let side of [-1,1]){detailBox(t90Tur,side*.85,.42,.12,.48,.62,.82,metal,-.12,side*.14);for(let n=0;n<3;n++)detailBox(t90Tur,side*.94,.48,.45-n*.28,.34,.32,.25,paint,-.18,side*.12)}
  let abrTur=turretPack('abrams');wedge(abrTur,'AbramsTurret',[[-1.12,.14],[-.98,.48],[-.55,.78],[.58,.72],[1.08,.42],[.92,.14]],2.16,paint);detailBox(abrTur,0,.62,-.48,1.5,.34,.82,paint);for(let side of [-1,1]){detailBox(abrTur,side*.88,.45,.28,.5,.62,.88,paint,-.1,side*.12);detailBox(abrTur,side*.95,.52,.72,.36,.42,.38,metal,-.1,side*.1)}
  // Gun assembly with mantlet, barrel segments, muzzle brake and recoil sleeves.
@@ -226,7 +251,7 @@ function makeTank(isPlayer=false){
  // Vehicle-specific barrel lengths and muzzle shapes, plus roof fittings and stowage.
  const modelExtras=[];function extra(id){let g=new THREE.Group();g.userData.model=id;g.visible=false;turret.add(g);modelExtras.push(g);return g}
  let exLight=extra('light');detailBox(exLight,0,.82,-.5,.36,.18,.42,metal);let exT34=extra('t34');detailBox(exT34,0,.72,-.42,.54,.2,.5,metal);let exHeavy=extra('heavy');detailBox(exHeavy,0,.82,-.45,.7,.2,.62,metal);let exSher=extra('sherman');detailBox(exSher,0,.8,-.52,.42,.22,.5,metal);let exModern=extra('modern');for(let side of [-1,1]){detailBox(exModern,side*.72,.78,-.45,.3,.18,.6,metal);for(let n=0;n<3;n++)detailBox(exModern,side*.92,.42,.15-n*.3,.26,.28,.25,metal,-.15,side*.15)}let exAbr=extra('abrams');for(let side of [-1,1]){detailBox(exAbr,side*.78,.82,-.5,.34,.22,.62,metal);detailBox(exAbr,side*.96,.48,.4,.3,.32,.4,metal,-.1,side*.12)}
- // Model-specific armor and fittings: separate geometry kits instead of one shared silhouette.
+ // Model-specific armor and fittings: separate geometry kits instead7 of one shared silhouette.
  const vehicleDetailKits=[];function vehicleKit(id){const g=new THREE.Group();g.userData.model=id;g.visible=false;root.add(g);vehicleDetailKits.push(g);return g}
  // Stuart: small riveted turret, rear stowage boxes and compact mantlet details.
  let vStuart=vehicleKit('light');detailBox(vStuart,0,1.52,-.72,.42,.18,.38,metal);detailBox(vStuart,-.82,1.0,-1.45,.42,.34,.58,metal);detailBox(vStuart,.82,1.0,-1.45,.42,.34,.58,metal);for(let i=0;i<5;i++)detailBox(vStuart,-.8+i*.4,.92,-1.9,.12,.1,.12,metal);
@@ -234,8 +259,26 @@ function makeTank(isPlayer=false){
  let vT34=vehicleKit('t34');cylinder(vT34,0,1.94,-.48,.3,.2,paint,14);cylinder(vT34,0,2.04,-.48,.22,.08,metal,12);detailBox(vT34,0,1.48,-1.68,1.2,.22,.42,paint);for(let side of [-1,1]){detailBox(vT34,side*1.1,1.12,-1.5,.18,.28,.62,metal);for(let n=0;n<4;n++)detailBox(vT34,side*1.18,1.08,.7-n*.42,.18,.22,.28,paint,0,side*.12)}
  // Tiger: commander cupola, turret-side stowage, thick mantlet and rear smoke/utility fittings.
  let vTiger=vehicleKit('heavy');cylinder(vTiger,0,1.86,-.45,.42,.24,paint,16);cylinder(vTiger,0,1.98,-.45,.3,.08,metal,16);for(let side of [-1,1]){detailBox(vTiger,side*1.12,1.48,-.35,.32,.38,1.12,paint,0,side*.08);detailBox(vTiger,side*1.2,1.14,-1.72,.36,.34,.6,metal);for(let n=0;n<6;n++)detailBox(vTiger,side*1.43,.95,-1.65+n*.55,.08,.08,.08,metal)}
- // Sherman: cast cupola and rear bustle, smoke launcher tubes.
- let vSherman=vehicleKit('sherman');cylinder(vSherman,0,1.88,-.4,.34,.22,paint,14);cylinder(vSherman,0,1.99,-.4,.24,.08,metal,12);detailBox(vSherman,0,1.36,-1.42,1.15,.3,.7,paint);for(let side of [-1,1])for(let n=0;n<3;n++)cylinder(vSherman,side*.92,1.56,.62+n*.22,.08,.22,metal,8,'z');
+ // DEV SHERMAN: exterior details
+let vSherman=vehicleKit('sherman');
+
+// Commander's cupola
+cylinder(vSherman,0,1.88,-.4,.36,.24,paint,16);
+cylinder(vSherman,0,2.02,-.4,.25,.08,metal,12);
+
+// Rear storage
+detailBox(vSherman,0,1.36,-1.42,1.15,.34,.72,paint);
+
+// Smoke launchers
+for(let side of [-1,1]){
+ for(let n=0;n<3;n++){
+  cylinder(vSherman,side*.92,1.56,.62+n*.22,.08,.22,metal,8,'z');
+ }
+}
+
+// Additional exterior equipment
+detailBox(vSherman,-.72,1.42,-1.05,.35,.28,.35,metal);
+detailBox(vSherman,.72,1.42,-1.05,.35,.28,.35,metal);
  // T-90: layered ERA tiles over the frontal arc and roof optics with a low-profile commander's hatch.
  let vT90=vehicleKit('modern');cylinder(vT90,0,1.86,-.48,.3,.2,paint,14);cylinder(vT90,0,1.96,-.48,.23,.08,metal,12);for(let side of [-1,1]){for(let n=0;n<4;n++){let tile=detailBox(vT90,side*(.68+n*.055),1.42,.58-n*.34,.34,.28,.36,metal,-.18,side*.16);tile.rotation.z=side*.16}for(let n=0;n<5;n++)detailBox(vT90,side*.98,1.15,-1.12+n*.34,.28,.25,.3,paint,0,side*.16)}
  // Abrams: long angular cheek plates, roof sensors and rear bustle rack.
